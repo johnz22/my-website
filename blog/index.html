@@ -1,97 +1,507 @@
 <!DOCTYPE html>
 <html lang="en-AU">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bookkeeping Insights | EBAD Bookkeeping & Tax</title>
-  <meta name="description" content="Practical bookkeeping, BAS and tax updates for Australian sole traders and small businesses. From the team at EBAD.">
+  <title>Blog &amp; Insights — Elite Business Advisory Group</title>
+  <meta name="description" content="Practical guides on Australian bookkeeping, BAS, payroll, STP, and cash flow management from Elite Business Advisory Group.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Elite Business Advisory Group">
+  <meta property="og:title" content="Blog &amp; Insights — Elite Business Advisory Group">
+  <meta property="og:description" content="Practical guides on Australian bookkeeping, BAS, payroll, STP, and cash flow management.">
 
-  <link rel="stylesheet" href="../style.css">
+  <!-- Google Fonts: Mulish -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN (kept for responsive layout utilities) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Blog styles (split out of the inline <style> block) -->
+  <link rel="stylesheet" href="blog.css">
 </head>
 <body>
 
-  <!-- ATO BANNER (same as homepage) -->
-  <div id="ato-banner">
-    <span id="ato-banner-text">Loading upcoming Australian ATO & BAS due dates...</span>
+  <!-- Inline Lucide-style SVG Icon Sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></symbol>
+  </svg>
+
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:bg-white focus:text-slate-900 focus:p-3 focus:rounded-lg focus:z-50">Skip to content</a>
+
+  <div class="site-wrap min-h-screen flex flex-col">
+
+    <!-- 1. TOP UTILITY BAR -->
+    <div class="site-topbar py-2.5 hidden lg:block">
+      <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+        <div class="flex items-center gap-6">
+          <a href="#contact" class="inline-flex items-center gap-2 open-modal-btn">
+            <svg class="lucide text-emerald-600" aria-hidden="true"><use href="#i-question"/></svg>
+            <span>Have a question?</span>
+          </a>
+          <a href="tel:1300000000" class="inline-flex items-center gap-2">
+            <svg class="lucide text-emerald-600" aria-hidden="true"><use href="#i-phone"/></svg>
+            <span>1300 000 000</span>
+          </a>
+          <a href="mailto:info@ebad.com.au" class="inline-flex items-center gap-2">
+            <svg class="lucide text-emerald-600" aria-hidden="true"><use href="#i-mail"/></svg>
+            <span>info@ebad.com.au</span>
+          </a>
+        </div>
+        <div class="text-xs font-semibold tracking-wide text-slate-500 uppercase">
+          Australian Small Business &amp; Tradie Bookkeeping
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. STICKY NAVIGATION BAR -->
+    <header id="siteNavbar" class="site-navbar py-4">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4">
+
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-3 text-decoration-none group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0f2544] to-[#059669] flex items-center justify-center shadow-sm flex-shrink-0">
+            <span class="text-white font-extrabold text-sm tracking-tight">EB</span>
+          </div>
+          <div class="leading-tight">
+            <span class="block text-[#0f2544] font-extrabold text-base sm:text-lg tracking-tight group-hover:text-emerald-600 transition-colors">
+              Elite Business
+            </span>
+            <span class="block text-[11px] font-bold uppercase tracking-widest text-emerald-600">
+              Advisory Group
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-8" aria-label="Main navigation">
+          <a href="#home" class="nav-link-item">Home</a>
+          <a href="#about" class="nav-link-item">About</a>
+          <div class="has-dropdown">
+            <a href="#services" class="nav-link-item inline-flex items-center gap-1" aria-haspopup="true">
+              Services
+              <svg class="lucide w-4 h-4" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            </a>
+            <div class="dropdown-menu" role="menu">
+              <a href="#services" role="menuitem">Bookkeeping &amp; Payroll</a>
+              <a href="#services" role="menuitem">BAS &amp; GST</a>
+              <a href="#services" role="menuitem">Cash Flow &amp; Reporting</a>
+            </div>
+          </div>
+          <a href="#blog" class="nav-link-item active" aria-current="page">Blog</a>
+          <a href="#contact" class="nav-link-item">Contact</a>
+        </nav>
+
+        <!-- Social Icons & Mobile Toggle -->
+        <div class="flex items-center gap-2.5">
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="social-icon-btn hidden sm:inline-flex" aria-label="LinkedIn">
+            <svg class="lucide w-4 h-4" aria-hidden="true"><use href="#i-linkedin"/></svg>
+          </a>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="social-icon-btn hidden sm:inline-flex" aria-label="Facebook">
+            <svg class="lucide w-4 h-4" aria-hidden="true"><use href="#i-facebook"/></svg>
+          </a>
+          <button type="button" id="mobileMenuBtn" class="lg:hidden p-2.5 rounded-lg bg-slate-100 text-[#0f2544] hover:bg-slate-200 transition-colors" aria-label="Open menu" aria-expanded="false">
+            <svg class="lucide w-5 h-5" aria-hidden="true"><use href="#i-menu"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 bg-white px-6 py-4 space-y-2 shadow-lg">
+        <a href="#home" class="block py-2 font-semibold text-[#0f2544] hover:text-emerald-600">Home</a>
+        <a href="#about" class="block py-2 font-semibold text-[#0f2544] hover:text-emerald-600">About</a>
+        <div class="py-1">
+          <span class="block py-1 text-xs font-bold uppercase tracking-wider text-slate-400">Services</span>
+          <a href="#services" class="block py-1.5 pl-4 text-sm font-medium text-slate-700 hover:text-emerald-600">Bookkeeping &amp; Payroll</a>
+          <a href="#services" class="block py-1.5 pl-4 text-sm font-medium text-slate-700 hover:text-emerald-600">BAS &amp; GST</a>
+          <a href="#services" class="block py-1.5 pl-4 text-sm font-medium text-slate-700 hover:text-emerald-600">Cash Flow &amp; Reporting</a>
+        </div>
+        <a href="#blog" class="block py-2 font-bold text-emerald-600">Blog</a>
+        <a href="#contact" class="block py-2 font-semibold text-[#0f2544] hover:text-emerald-600">Contact</a>
+        <div class="pt-3 border-t border-slate-100">
+          <button type="button" class="btn-primary-emerald w-full open-modal-btn">
+            <svg class="lucide w-4 h-4" aria-hidden="true"><use href="#i-calendar"/></svg>
+            Book a Discovery Call
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="flex-1">
+
+      <!-- 3. COMPACT HERO BANNER -->
+      <section class="intro-section py-16 sm:py-20 lg:py-24">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center relative z-10">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 mb-5">
+            ebad.com.au &bull; Resources
+          </span>
+          <h1 class="text-4xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
+            Blog &amp; Insights
+          </h1>
+          <p class="text-base sm:text-lg text-slate-200 max-w-2xl mx-auto mb-8 font-light">
+            Practical guides on Australian bookkeeping, BAS, payroll, STP, and cash flow management.
+          </p>
+          <button type="button" class="btn-primary-emerald open-modal-btn">
+            <svg class="lucide w-4 h-4" aria-hidden="true"><use href="#i-calendar"/></svg>
+            <span>Book a Discovery Call</span>
+            <svg class="lucide w-4 h-4" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. 3-COLUMN RESPONSIVE BLOG GRID -->
+      <section id="blog" class="py-16 sm:py-20 bg-slate-50/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+          <div id="blogGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <!-- Card 1 -->
+            <article class="news-entry-item">
+              <a href="#article-1" class="thumbnail open-article-btn" data-title="Five records to keep ready before quarterly BAS lodgement">
+                <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BAS lodgement graphic">
+                  <defs>
+                    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#0f2544"/>
+                      <stop offset="100%" stop-color="#1e4976"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="640" height="400" fill="url(#g1)"/>
+                  <circle cx="520" cy="80" r="140" fill="#10b981" fill-opacity="0.16"/>
+                  <rect x="160" y="95" width="320" height="210" rx="16" fill="#ffffff" fill-opacity="0.08" stroke="#34d399" stroke-opacity="0.35" stroke-width="2"/>
+                  <rect x="200" y="140" width="140" height="14" rx="7" fill="#ffffff" fill-opacity="0.85"/>
+                  <rect x="200" y="175" width="240" height="10" rx="5" fill="#94a3b8" fill-opacity="0.6"/>
+                  <rect x="200" y="200" width="200" height="10" rx="5" fill="#94a3b8" fill-opacity="0.5"/>
+                  <rect x="200" y="240" width="110" height="30" rx="8" fill="#10b981"/>
+                </svg>
+                <div class="date">
+                  <span class="day">12</span>
+                  <span class="month">Jan</span>
+                </div>
+              </a>
+              <div class="p-6 flex flex-col flex-1">
+                <h3 class="text-xl font-bold mb-2 leading-snug">
+                  <a href="#article-1" class="open-article-btn" data-title="Five records to keep ready before quarterly BAS lodgement">Five records to keep ready before quarterly BAS lodgement</a>
+                </h3>
+                <div class="text-xs text-slate-500 mb-3 font-medium">
+                  by <span class="text-[#0f2544] font-semibold">Sarah Mitchell</span> in <span class="category-pill">Tax &amp; BAS</span>
+                </div>
+                <p class="text-sm text-slate-600 leading-relaxed flex-1">
+                  Avoid last-minute ATO rushes by organising supplier tax invoices, bank reconciliations, and GST-free expense logs each month.
+                </p>
+              </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="news-entry-item">
+              <a href="#article-2" class="thumbnail open-article-btn" data-title="Cash flow vs profit: what tradies need to check weekly">
+                <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cash flow chart graphic">
+                  <defs>
+                    <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#0b192c"/>
+                      <stop offset="100%" stop-color="#065f46"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="640" height="400" fill="url(#g2)"/>
+                  <circle cx="110" cy="310" r="160" fill="#10b981" fill-opacity="0.18"/>
+                  <rect x="170" y="210" width="48" height="110" rx="8" fill="#34d399" fill-opacity="0.5"/>
+                  <rect x="245" y="160" width="48" height="160" rx="8" fill="#34d399" fill-opacity="0.7"/>
+                  <rect x="320" y="185" width="48" height="135" rx="8" fill="#10b981" fill-opacity="0.85"/>
+                  <rect x="395" y="110" width="48" height="210" rx="8" fill="#34d399"/>
+                  <path d="M165 200 L269 145 L344 170 L419 95" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div class="date">
+                  <span class="day">28</span>
+                  <span class="month">Feb</span>
+                </div>
+              </a>
+              <div class="p-6 flex flex-col flex-1">
+                <h3 class="text-xl font-bold mb-2 leading-snug">
+                  <a href="#article-2" class="open-article-btn" data-title="Cash flow vs profit: what tradies need to check weekly">Cash flow vs profit: what tradies need to check weekly</a>
+                </h3>
+                <div class="text-xs text-slate-500 mb-3 font-medium">
+                  by <span class="text-[#0f2544] font-semibold">David Nguyen</span> in <span class="category-pill">Bookkeeping</span>
+                </div>
+                <p class="text-sm text-slate-600 leading-relaxed flex-1">
+                  A profitable job sheet doesn't guarantee money in the bank. Learn how progress claims, retention, and fuel cards affect weekly cash.
+                </p>
+              </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article class="news-entry-item">
+              <a href="#article-3" class="thumbnail open-article-btn" data-title="Single Touch Payroll Phase 2: common errors to avoid">
+                <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Payroll STP graphic">
+                  <defs>
+                    <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#16325c"/>
+                      <stop offset="100%" stop-color="#0f2544"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="640" height="400" fill="url(#g3)"/>
+                  <circle cx="510" cy="300" r="170" fill="#10b981" fill-opacity="0.14"/>
+                  <circle cx="320" cy="180" r="78" fill="#10b981" fill-opacity="0.2" stroke="#34d399" stroke-width="3"/>
+                  <path d="M286 182 L310 206 L356 156" fill="none" stroke="#34d399" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+                  <rect x="210" y="290" width="220" height="14" rx="7" fill="#ffffff" fill-opacity="0.7"/>
+                </svg>
+                <div class="date">
+                  <span class="day">09</span>
+                  <span class="month">Mar</span>
+                </div>
+              </a>
+              <div class="p-6 flex flex-col flex-1">
+                <h3 class="text-xl font-bold mb-2 leading-snug">
+                  <a href="#article-3" class="open-article-btn" data-title="Single Touch Payroll Phase 2: common errors to avoid">Single Touch Payroll Phase 2: common errors to avoid</a>
+                </h3>
+                <div class="text-xs text-slate-500 mb-3 font-medium">
+                  by <span class="text-[#0f2544] font-semibold">Priya Sharma</span> in <span class="category-pill">Payroll &amp; STP</span>
+                </div>
+                <p class="text-sm text-slate-600 leading-relaxed flex-1">
+                  Misclassified allowances, overtime, and superannuation deadlines can trigger ATO penalties. Here is our quick STP Phase 2 compliance check.
+                </p>
+              </div>
+            </article>
+
+            <!-- Card 4 -->
+            <article class="news-entry-item">
+              <a href="#article-4" class="thumbnail open-article-btn" data-title="A simple month-end close checklist for growing teams">
+                <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Checklist graphic">
+                  <defs>
+                    <linearGradient id="g4" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#064e3b"/>
+                      <stop offset="100%" stop-color="#0f2544"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="640" height="400" fill="url(#g4)"/>
+                  <rect x="190" y="80" width="260" height="240" rx="18" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.2" stroke-width="2"/>
+                  <circle cx="240" cy="140" r="14" fill="#10b981"/>
+                  <rect x="275" y="133" width="135" height="14" rx="7" fill="#ffffff" fill-opacity="0.85"/>
+                  <circle cx="240" cy="200" r="14" fill="#10b981"/>
+                  <rect x="275" y="193" width="115" height="14" rx="7" fill="#ffffff" fill-opacity="0.7"/>
+                  <circle cx="240" cy="260" r="14" fill="#34d399" fill-opacity="0.45"/>
+                  <rect x="275" y="253" width="145" height="14" rx="7" fill="#cbd5e1" fill-opacity="0.6"/>
+                </svg>
+                <div class="date">
+                  <span class="day">21</span>
+                  <span class="month">Apr</span>
+                </div>
+              </a>
+              <div class="p-6 flex flex-col flex-1">
+                <h3 class="text-xl font-bold mb-2 leading-snug">
+                  <a href="#article-4" class="open-article-btn" data-title="A simple month-end close checklist for growing teams">A simple month-end close checklist for growing teams</a>
+                </h3>
+                <div class="text-xs text-slate-500 mb-3 font-medium">
+                  by <span class="text-[#0f2544] font-semibold">Daniel Brooks</span> in <span class="category-pill">Bookkeeping</span>
+                </div>
+                <p class="text-sm text-slate-600 leading-relaxed flex-1">
+                  Close your books in less time by reconciling merchant accounts, chasing overdue debtors, and reviewing payroll clearing balances monthly.
+                </p>
+              </div>
+            </article>
+
+            <!-- Card 5 -->
+            <article class="news-entry-item">
+              <a href="#article-5" class="thumbnail open-article-btn" data-title="How to read a profit & loss report in ten minutes">
+                <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Profit and loss graphic">
+                  <defs>
+                    <linearGradient id="g5" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#0f2544"/>
+                      <stop offset="100%" stop-color="#1e3a5f"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="640" height="400" fill="url(#g5)"/>
+                  <circle cx="320" cy="200" r="110" fill="none" stroke="#1e293b" stroke-width="34"/>
+                  <circle cx="320" cy="200" r="110" fill="none" stroke="#10b981" stroke-width="34" stroke-dasharray="430 691" stroke-dashoffset="0" stroke-linecap="round"/>
+                  <circle cx="320" cy="200" r="110" fill="none" stroke="#34d399" stroke-width="34" stroke-dasharray="140 691" stroke-dashoffset="-455" stroke-linecap="round"/>
+                  <circle cx="320" cy="200" r="56" fill="#0f2544"/>
+                </svg>
+                <div class="date">
+                  <span class="day">06</span>
+                  <span class="month">May</span>
+                </div>
+              </a>
+              <div class="p-6 flex flex-col flex-1">
+                <h3 class="text-xl font-bold mb-2 leading-snug">
+                  <a href="#article-5" class="open-article-btn" data-title="How to read a profit & loss report in ten minutes">How to read a profit &amp; loss report in ten minutes</a>
+                </h3>
+                <div class="text-xs text-slate-500 mb-3 font-medium">
+                  by <span class="text-[#0f2544] font-semibold">Olivia Carter</span> in <span class="category-pill">Reporting</span>
+                </div>
+                <p class="text-sm text-slate-600 leading-relaxed flex-1">
+                  Spot gross margin leaks, rising subcontractor costs, and seasonal dips quickly with our plain-English guide to management reporting.
+                </p>
+              </div>
+            </article>
+
+            <!-- Card 6 -->
+            <article class="news-entry-item">
+              <a href="#article-6" class="thumbnail open-article-btn" data-title="Preparing for EOFY: super, asset write-offs, and planning">
+                <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="EOFY planning graphic">
+                  <defs>
+                    <linearGradient id="g6" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#0b192c"/>
+                      <stop offset="100%" stop-color="#0f2544"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="640" height="400" fill="url(#g6)"/>
+                  <circle cx="140" cy="90" r="130" fill="#059669" fill-opacity="0.18"/>
+                  <rect x="175" y="120" width="290" height="175" rx="16" fill="#ffffff" fill-opacity="0.06" stroke="#34d399" stroke-opacity="0.4" stroke-width="2"/>
+                  <path d="M210 245 C265 240, 295 170, 355 180 C395 186, 415 145, 435 135" fill="none" stroke="#34d399" stroke-width="6" stroke-linecap="round"/>
+                  <circle cx="435" cy="135" r="8" fill="#ffffff"/>
+                </svg>
+                <div class="date">
+                  <span class="day">17</span>
+                  <span class="month">Jun</span>
+                </div>
+              </a>
+              <div class="p-6 flex flex-col flex-1">
+                <h3 class="text-xl font-bold mb-2 leading-snug">
+                  <a href="#article-6" class="open-article-btn" data-title="Preparing for EOFY: super, asset write-offs, and planning">Preparing for EOFY: super, asset write-offs, and planning</a>
+                </h3>
+                <div class="text-xs text-slate-500 mb-3 font-medium">
+                  by <span class="text-[#0f2544] font-semibold">Mark Haddad</span> in <span class="category-pill">Advisory</span>
+                </div>
+                <p class="text-sm text-slate-600 leading-relaxed flex-1">
+                  Pay employee super before the clearing-house cut-off and review eligible asset purchases well before 30 June to maximise deductions.
+                </p>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- 5. PAGINATION STRIP -->
+          <div class="mt-14">
+            <nav class="custom-pagination" aria-label="Blog pagination">
+              <button type="button" class="page-btn active" data-page="1" aria-current="page">1</button>
+              <button type="button" class="page-btn" data-page="2">2</button>
+              <button type="button" class="page-btn" data-page="3">3</button>
+              <button type="button" class="page-btn" data-page="4">4</button>
+              <button type="button" class="page-btn" data-page="5">5</button>
+            </nav>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 6. 4-COLUMN DARK FOOTER -->
+    <footer id="contact" class="site-footer pt-16 pb-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
+
+          <!-- Col 1: Brand Blurb -->
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center flex-shrink-0">
+                <span class="text-white font-extrabold text-xs">EB</span>
+              </div>
+              <div class="leading-tight">
+                <span class="block text-white font-bold text-base">Elite Business</span>
+                <span class="block text-[10px] font-bold uppercase tracking-widest text-emerald-400">Advisory Group</span>
+              </div>
+            </div>
+            <p class="text-sm text-slate-400 leading-relaxed mb-4">
+              Reliable, fixed-fee bookkeeping, BAS, payroll, and management reporting tailored for Australian small businesses and tradies.
+            </p>
+            <a href="#about" class="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-400 hover:text-emerald-300">
+              <span>Learn More</span>
+              <svg class="lucide w-4 h-4" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+          </div>
+
+          <!-- Col 2: Solutions -->
+          <div>
+            <h3 class="footer-heading">Solutions</h3>
+            <ul class="space-y-2.5 text-sm">
+              <li><a href="#services">Sole Traders</a></li>
+              <li><a href="#services">Companies</a></li>
+              <li><a href="#services">Tradies &amp; Contractors</a></li>
+              <li><a href="#services">Healthcare Practices</a></li>
+              <li><a href="#services">E-Commerce</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 3: Services -->
+          <div>
+            <h3 class="footer-heading">Services</h3>
+            <ul class="space-y-2.5 text-sm">
+              <li><a href="#services">Monthly Bookkeeping from $55/wk</a></li>
+              <li><a href="#services">BAS &amp; GST Lodgement</a></li>
+              <li><a href="#services">Payroll &amp; Superannuation</a></li>
+              <li><a href="#services">STP Compliance</a></li>
+              <li><a href="#services">Management Reporting</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 4: Contact -->
+          <div>
+            <h3 class="footer-heading">Contact</h3>
+            <ul class="space-y-3 text-sm">
+              <li class="flex items-center gap-2.5">
+                <svg class="lucide text-emerald-400 w-4 h-4" aria-hidden="true"><use href="#i-mail"/></svg>
+                <a href="mailto:info@ebad.com.au">info@ebad.com.au</a>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <svg class="lucide text-emerald-400 w-4 h-4" aria-hidden="true"><use href="#i-globe"/></svg>
+                <a href="https://ebad.com.au" target="_blank" rel="noopener noreferrer">ebad.com.au</a>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="lucide text-emerald-400 w-4 h-4 mt-1" aria-hidden="true"><use href="#i-map-pin"/></svg>
+                <span class="text-slate-400">Kalkallo VIC, Australia</span>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+
+        <!-- Copyright Bar -->
+        <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+          <p>&copy; <span id="currentYear">2026</span> Elite Business Advisory Group. All rights reserved.</p>
+          <p>General information only &mdash; not personal tax or financial advice.</p>
+        </div>
+      </div>
+    </footer>
+
   </div>
 
-  <!-- HEADER -->
-  <header>
-    <div class="nav-container">
-      <a href="../index.html" class="logo">EBAD<span>.com.au</span></a>
-      <nav>
-        <a href="../index.html#services">Services</a>
-        <a href="../index.html#how-it-works">How it works</a>
-        <a href="../index.html#pricing">Pricing</a>
-        <a href="../index.html#calculator">Tax Estimator</a>
-        <a href="index.html" aria-current="page">Blog</a>
-        <a href="../index.html#contact-form" class="btn-nav">Book a free review</a>
-        <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Dark Mode">🌙 Dark</button>
-      </nav>
+  <!-- Discovery Call Modal -->
+  <div id="discoveryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+      <button type="button" id="closeModalBtn" class="absolute top-4 right-4 p-2 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700" aria-label="Close modal">
+        <svg class="lucide w-5 h-5" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+      <span class="inline-block text-xs font-bold uppercase tracking-wider text-emerald-600 mb-2">Free 15-Minute Chat</span>
+      <h2 id="modalTitle" class="text-2xl font-extrabold text-[#0f2544] mb-2">Book a Discovery Call</h2>
+      <p class="text-sm text-slate-600 mb-5">Leave your details and our team at <strong>ebad.com.au</strong> will follow up to discuss bookkeeping, BAS, or payroll support.</p>
+      <form id="discoveryForm" class="space-y-4">
+        <div>
+          <label for="fullName" class="block text-xs font-bold text-slate-700 mb-1">Full Name</label>
+          <input id="fullName" type="text" required placeholder="Jane Smith" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+        </div>
+        <div>
+          <label for="emailAddr" class="block text-xs font-bold text-slate-700 mb-1">Business Email</label>
+          <input id="emailAddr" type="email" required placeholder="you@business.com.au" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+        </div>
+        <button type="submit" class="btn-primary-emerald w-full">Request Call Back</button>
+      </form>
+      <div id="formSuccessMsg" class="hidden mt-4 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-semibold">
+        Thanks! Your discovery call request has been noted (demo mode).
+      </div>
     </div>
-  </header>
-
-  <!-- TRUST STRIP -->
-  <div class="trust-strip">
-    <span>✓ Xero Certified Advisor</span>
-    <span>✓ Registered Tax Agent</span>
-    <span>✓ IPA Member</span>
-    <span>✓ Fully insured (PI & PL)</span>
   </div>
 
-  <!-- BLOG HERO -->
-  <section class="blog-hero">
-    <div class="hero-inner">
-      <h1>Bookkeeping Insights</h1>
-      <p>Practical BAS, payroll and tax updates for Australian sole traders and small businesses. Plain English, no jargon.</p>
-    </div>
-  </section>
-
-  <!-- POST LISTING -->
-  <section class="container blog-list">
-
-    <!-- POST CARD 1 — replace href when you add the post -->
-    <article class="post-card">
-      <div class="post-meta">
-        <span class="post-date">18 December 2026</span>
-        <span class="post-tag">BAS</span>
-      </div>
-      <h2><a href="2026-12-bas-deadlines.html">The 2027 BAS due dates every Australian small business should know</a></h2>
-      <p>Quarterly BAS deadlines are the number-one source of ATO penalties for sole traders. Here's the full 2027 calendar — and how to never miss one again.</p>
-      <a href="2026-12-bas-deadlines.html" class="post-readmore">Read more →</a>
-    </article>
-
-    <!-- POST CARD 2 — placeholder, uncomment when you have a second post -->
-    <!--
-    <article class="post-card">
-      <div class="post-meta">
-        <span class="post-date">DD Month 2027</span>
-        <span class="post-tag">Bookkeeping</span>
-      </div>
-      <h2><a href="2027-01-xero-cleanup.html">Your post title here</a></h2>
-      <p>Two-line excerpt so readers know whether to click.</p>
-      <a href="2027-01-xero-cleanup.html" class="post-readmore">Read more →</a>
-    </article>
-    -->
-
-  </section>
-
-  <!-- CTA -->
-  <section class="pricing-anchor">
-    <div class="container" style="text-align:center;">
-      <h2>Stuck on any of this?</h2>
-      <p class="pricing-line">We handle BAS, payroll and catch-up bookkeeping for Australian small businesses.</p>
-      <a href="../index.html#contact-form" class="btn btn-primary">Book a free 15-min review</a>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-<footer>
-  <p><strong>EBAD Tax & Accounting</strong> | Melbourne, Victoria, Australia</p>
-  <p>© 2026 ebad.com.au. All rights reserved.</p>
-</footer>
-
-  <!-- SCRIPTS — points up one folder -->
-  <script src="../script.js"></script>
+  <!-- Blog JavaScript (split out of the inline <script> block) -->
+  <script src="blog.js"></script>
 </body>
 </html>
