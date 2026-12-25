@@ -1011,15 +1011,20 @@ svg.lucide {
   color: var(--accent-dark);
 }
 
-/* page pagination */
-<nav class="custom-pagination" aria-label="Blog pagination">
-  <button type="button" class="page-btn active" data-page="1" aria-current="page">1</button>
-  <button type="button" class="page-btn" data-page="2">2</button>
-  <button type="button" class="page-btn" data-page="3">3</button>
-  <button type="button" class="page-btn" data-page="4">4</button>
-  <button type="button" class="page-btn" data-page="5">5</button>
-</nav>
 
+.custom-pagination {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  gap: 0.6rem;
+}
+
+.custom-pagination .page-btn.active,
+.custom-pagination .page-btn[aria-current="page"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
 
 
 
