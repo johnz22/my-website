@@ -4,31 +4,31 @@
    THEME TOKENS  (Navy + Gold — site-wide)
    ============================================ */
 :root {
-  --primary: #1e3a5f;
-  --primary-dark: #152a45;
-  --accent: #c8963e;
-  --accent-dark: #a87a2c;
-  --dark: #0f172a;
+  --primary: #0f2544;
+  --primary-dark: #0b192c;
+  --accent: #059669;
+  --accent-dark: #047857;
+  --dark: #0f2544;
   --text: #475569;
-  --bg: #fdfbf7;
-  --bg-light: #f4f0e6;
+  --bg: #ffffff;
+  --bg-light: #f8fafc;
   --surface: #ffffff;
-  --border: #e8e2d5;
+  --border: #e2e8f0;
   --input-bg: #ffffff;
 }
 
 [data-theme="dark"] {
-  --primary: #7dd3fc;
-  --primary-dark: #38bdf8;
-  --accent: #e0b45f;
-  --accent-dark: #c8963e;
+  --primary: #34d399;
+  --primary-dark: #10b981;
+  --accent: #10b981;
+  --accent-dark: #059669;
   --dark: #f8fafc;
   --text: #cbd5e1;
-  --bg: #0b1120;
-  --bg-light: #0f172a;
-  --surface: #1e293b;
-  --border: #334155;
-  --input-bg: #0f172a;
+  --bg: #0b192c;
+  --bg-light: #0f2544;
+  --surface: #16325c;
+  --border: #1f4578;
+  --input-bg: #0f2544;
 }
 
 /* ============================================
