@@ -872,3 +872,13 @@ footer strong {
     font-size: 1.15rem;
   }
 }
+
+/* ============================================
+   SVG sizing
+   ============================================ */
+svg.lucide {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  display: inline-block;
+}
