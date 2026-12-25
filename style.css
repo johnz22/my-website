@@ -1,35 +1,35 @@
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap');
 
 /* ============================================
-   THEME TOKENS
+   THEME TOKENS — Navy + Emerald
    ============================================ */
 :root {
-  --primary: #1e3a5f;
-  --primary-dark: #152a45;
-  --accent: #c8963e;
-  --accent-dark: #a87a2c;
-  --dark: #0f172a;
+  --primary: #0f2544;
+  --primary-dark: #0b192c;
+  --accent: #059669;
+  --accent-dark: #047857;
+  --dark: #0f2544;
   --text: #475569;
-  
-  --bg: #fdfbf7;
-  --bg-light: #f4f0e6;
+
+  --bg: #ffffff;
+  --bg-light: #f8fafc;
   --surface: #ffffff;
-  --border: #e8e2d5;
+  --border: #e2e8f0;
   --input-bg: #ffffff;
 }
 
 [data-theme="dark"] {
-  --primary: #7dd3fc;
-  --primary-dark: #38bdf8;
-  --accent: #e0b45f;
-  --accent-dark: #c8963e;
+  --primary: #34d399;
+  --primary-dark: #10b981;
+  --accent: #10b981;
+  --accent-dark: #059669;
   --dark: #f8fafc;
   --text: #cbd5e1;
-  --bg: #0b1120;
-  --bg-light: #0f172a;
-  --surface: #1e293b;
-  --border: #334155;
-  --input-bg: #0f172a;
+  --bg: #0b192c;
+  --bg-light: #0f2544;
+  --surface: #16325c;
+  --border: #1f4578;
+  --input-bg: #0f2544;
 }
 
 /* ============================================
@@ -56,7 +56,7 @@ h1, h2, h3 {
    ATO BANNER
    ============================================ */
 #ato-banner {
-  background: #0f172a;
+  background: #0b192c;
   color: #f8fafc;
   text-align: center;
   padding: 0.75rem 1rem;
@@ -119,7 +119,7 @@ nav a:hover { color: var(--primary); }
 
 .btn-nav {
   background: var(--accent);
-  color: #0f172a !important;
+  color: #ffffff !important;
   padding: 0.5rem 1rem;
   border-radius: 8px;
   font-weight: 600;
@@ -200,7 +200,7 @@ nav a:hover { color: var(--primary); }
   transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
 .btn-primary { background: var(--primary); color: #ffffff; }
-[data-theme="dark"] .btn-primary { color: #0b1120; }
+[data-theme="dark"] .btn-primary { color: #0b192c; }
 .btn-primary:hover { background: var(--primary-dark); }
 
 .btn-outline {
@@ -236,18 +236,15 @@ nav a:hover { color: var(--primary); }
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 1.75rem;
-  box-shadow: 0 4px 20px rgba(30, 58, 95, 0.04);
+  box-shadow: 0 4px 20px rgba(15, 37, 68, 0.04);
   transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
 }
-.card:hover { 
-  transform: translateY(-4px); 
+.card:hover {
+  transform: translateY(-4px);
   border-color: var(--accent);
-  box-shadow: 0 8px 30px rgba(30, 58, 95, 0.08);
+  box-shadow: 0 8px 30px rgba(15, 37, 68, 0.08);
 }
-.card h3 {
-  font-size: 1.15rem;
-  margin-bottom: 0.5rem;
-}
+.card h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
 .card p { font-size: 0.93rem; }
 
 /* ============================================
@@ -277,18 +274,14 @@ nav a:hover { color: var(--primary); }
   margin: 0 auto 1rem;
   border-radius: 50%;
   background: var(--accent);
-  color: #0f172a;
+  color: #ffffff;
   font-weight: 700;
   font-size: 1.1rem;
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.step h3 { 
-  color: var(--dark); 
-  font-size: 1.1rem; 
-  margin-bottom: 0.5rem; 
-}
+.step h3 { color: var(--dark); font-size: 1.1rem; margin-bottom: 0.5rem; }
 .step p { font-size: 0.92rem; }
 
 /* ============================================
@@ -370,7 +363,7 @@ nav a:hover { color: var(--primary); }
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 1.85rem;
-  box-shadow: 0 4px 20px rgba(30, 58, 95, 0.06);
+  box-shadow: 0 4px 20px rgba(15, 37, 68, 0.06);
   transition: background 0.2s, border-color 0.2s;
 }
 .widget-box h3 {
@@ -410,7 +403,7 @@ nav a:hover { color: var(--primary); }
 .form-group select:focus {
   outline: none;
   border-color: var(--primary) !important;
-  box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.1);
+  box-shadow: 0 0 0 3px rgba(15, 37, 68, 0.1);
 }
 
 #taxResultBox {
@@ -440,7 +433,7 @@ nav a:hover { color: var(--primary); }
   margin-top: 1rem;
   padding: 0.75rem 1rem;
   background: var(--accent);
-  color: #0f172a;
+  color: #ffffff;
   border-radius: 8px;
   font-weight: 600;
   font-size: 0.9rem;
@@ -461,7 +454,7 @@ nav a:hover { color: var(--primary); }
    FOOTER
    ============================================ */
 footer {
-  background: #0f172a;
+  background: #0b192c;
   color: #cbd5e1;
   padding: 2.75rem 1.5rem;
   text-align: center;
@@ -482,7 +475,7 @@ footer strong { color: #ffffff; }
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.55);
+  background: rgba(11, 25, 44, 0.6);
   backdrop-filter: blur(3px);
   z-index: 1000;
   align-items: center;
@@ -502,7 +495,7 @@ footer strong { color: #ffffff; }
   max-height: 90vh;
   overflow-y: auto;
   position: relative;
-  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.35);
+  box-shadow: 0 20px 60px rgba(11, 25, 44, 0.35);
   transform: translateY(10px);
   transition: transform 0.25s ease;
 }
@@ -523,14 +516,14 @@ footer strong { color: #ffffff; }
   margin-top: 1rem;
   padding: 0.85rem;
   border-radius: 8px;
-  background: #f0fdfa;
-  border: 1px solid #0f766e;
-  color: #115e59;
+  background: #ecfdf5;
+  border: 1px solid #059669;
+  color: #065f46;
   font-weight: 600;
   font-size: 0.9rem;
   line-height: 1.5;
 }
-[data-theme="dark"] #formStatus { background: #0d2b2a; border-color: #14b8a6; color: #5eead4; }
+[data-theme="dark"] #formStatus { background: #064e3b; border-color: #10b981; color: #6ee7b7; }
 
 /* ===== BLOG ===== */
 .blog-hero {
@@ -567,7 +560,7 @@ footer strong { color: #ffffff; }
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 1.75rem;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 1px 3px rgba(15, 37, 68, 0.06);
   transition: background 0.2s, border-color 0.2s;
 }
 .post-meta {
@@ -577,10 +570,7 @@ footer strong { color: #ffffff; }
   margin-bottom: 0.75rem;
   font-size: 0.8rem;
 }
-.post-date {
-  color: var(--text);
-  opacity: 0.8;
-}
+.post-date { color: var(--text); opacity: 0.8; }
 .post-tag {
   background: var(--bg-light);
   border: 1px solid var(--border);
@@ -598,16 +588,9 @@ footer strong { color: #ffffff; }
   line-height: 1.25;
   margin-bottom: 0.6rem;
 }
-.post-card h2 a {
-  color: var(--dark);
-  text-decoration: none;
-}
+.post-card h2 a { color: var(--dark); text-decoration: none; }
 .post-card h2 a:hover { color: var(--primary); }
-.post-card p {
-  font-size: 0.95rem;
-  color: var(--text);
-  margin-bottom: 1rem;
-}
+.post-card p { font-size: 0.95rem; color: var(--text); margin-bottom: 1rem; }
 .post-readmore {
   font-weight: 600;
   font-size: 0.9rem;
@@ -616,13 +599,12 @@ footer strong { color: #ffffff; }
 }
 .post-readmore:hover { text-decoration: underline; }
 
-/* Active nav item */
 nav a[aria-current="page"] {
   color: var(--primary);
   font-weight: 600;
 }
 
-/* ===== BLOG POST (for the next step) ===== */
+/* ===== BLOG POST ===== */
 .post-body {
   max-width: 720px;
   margin: 0 auto;
@@ -666,7 +648,6 @@ nav a[aria-current="page"] {
 }
 .post-back:hover { text-decoration: underline; }
 
-/* Blog teaser on homepage */
 .blog-teaser {
   background: var(--bg-light);
   border-top: 1px solid var(--border);
@@ -679,10 +660,7 @@ nav a[aria-current="page"] {
   line-height: 1.3;
   margin-bottom: 0.5rem;
 }
-.blog-teaser .card h3 a {
-  color: var(--dark);
-  text-decoration: none;
-}
+.blog-teaser .card h3 a { color: var(--dark); text-decoration: none; }
 .blog-teaser .card h3 a:hover { color: var(--primary); }
 
 /* ============================================
@@ -697,30 +675,20 @@ nav a[aria-current="page"] {
   border-radius: 50%;
   border: none;
   background: var(--accent);
-  color: #0f172a;
+  color: #ffffff;
   font-size: 1.5rem;
   font-weight: 700;
   cursor: pointer;
-  display: none; /* Hidden by default */
+  display: none;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.3);
+  box-shadow: 0 4px 16px rgba(11, 25, 44, 0.3);
   z-index: 9999;
   transition: background 0.2s, transform 0.2s;
 }
+#back-to-top.visible { display: flex; }
+#back-to-top:hover { background: var(--accent-dark); color: #ffffff; transform: translateY(-4px); }
 
-/* This class is added by JavaScript when scrolling down */
-#back-to-top.visible {
-  display: flex;
-}
-
-#back-to-top:hover {
-  background: var(--accent-dark);
-  color: #ffffff;
-  transform: translateY(-4px);
-}
-
-/* Mobile adjustment */
 @media (max-width: 640px) {
   #back-to-top {
     bottom: 1.5rem;
