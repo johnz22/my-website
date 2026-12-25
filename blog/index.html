@@ -17,9 +17,19 @@
 
   <!-- Blog styles (split out of the inline <style> block) -->
    <link rel="stylesheet" href="../style.css">
+
+    <!-- Calendly Assets -->
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+  <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+  
 </head>
 <body>
-
+  
+  <!-- ATO BANNER -->
+  <div id="ato-banner">
+    <span id="ato-banner-text">Loading upcoming Australian ATO &amp; BAS due dates...</span>
+  </div>
+  
   <!-- Inline Lucide-style SVG Icon Sprite -->
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
     <symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
@@ -84,8 +94,14 @@
 
         <!-- Desktop Navigation -->
         <nav class="hidden lg:flex items-center gap-8" aria-label="Main navigation">
-          <a href="#home" class="nav-link-item">Home</a>
-          <a href="#about" class="nav-link-item">About</a>
+          <a href="../index.html">Home</a>
+          <a href="../index.html#services">Services</a>
+          <a href="../index.html#how-it-works">How it works</a>
+          <a href="../index.html#pricing">Pricing</a>
+          <a href="../index.html#calculator">Tax Estimator</a>
+          <a href="index.html" aria-current="page">Blog</a>
+          <a href="#" class="btn-nav" onclick="openLeadModal();return false;">Book a free review</a>
+          <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Dark Mode">🌙 Dark</button>
           <div class="has-dropdown">
             <a href="#services" class="nav-link-item inline-flex items-center gap-1" aria-haspopup="true">
               Services
