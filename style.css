@@ -393,7 +393,9 @@ nav a[aria-current="page"] {
   color: var(--text);
 }
 
-/* Blog thumbnail & floating date badge */
+/* ============================================
+     Blog thumbnail & floating date badge 
+   ============================================ */
 .news-entry-item {
   padding: 0;
   overflow: hidden;
@@ -774,9 +776,12 @@ nav a[aria-current="page"] {
    ============================================ */
 .custom-pagination {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.6rem;
   justify-content: center;
   flex-wrap: wrap;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
 }
 
 .custom-pagination a,
@@ -798,11 +803,14 @@ nav a[aria-current="page"] {
 
 .custom-pagination a:hover,
 .custom-pagination button.active,
-.custom-pagination a[aria-current="page"] {
+.custom-pagination a[aria-current="page"],
+.custom-pagination .page-btn.active,
+.custom-pagination .page-btn[aria-current="page"] {
   background: var(--accent);
   border-color: var(--accent);
   color: #ffffff;
 }
+
 
 footer,
 .site-footer {
@@ -874,17 +882,8 @@ footer strong {
 }
 
 /* ============================================
-   SVG sizing
+    Fallback layout & SVG sizing after removing Tailwind CDN
    ============================================ */
-svg.lucide {
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
-  display: inline-block;
-}
-
-
-/* Fallback layout & SVG sizing after removing Tailwind CDN */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -917,19 +916,6 @@ svg.lucide {
   padding-right: 1.5rem;
 }
 
-#blogGrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.75rem;
-}
-
-@media (max-width: 960px) {
-  #blogGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media (max-width: 640px) {
-  #blogGrid { grid-template-columns: 1fr; }
-}
 
 .site-footer .grid {
   display: grid;
@@ -1012,19 +998,6 @@ svg.lucide {
 }
 
 
-.custom-pagination {
-  margin-top: 3rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--border);
-  gap: 0.6rem;
-}
-
-.custom-pagination .page-btn.active,
-.custom-pagination .page-btn[aria-current="page"] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #ffffff;
-}
 
 
 
