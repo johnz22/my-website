@@ -963,6 +963,62 @@ svg.lucide {
 }
 
 
+/* blog cards */
+.post-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.post-tag {
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+
+.post-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+}
+
+.post-card h3 a {
+  text-decoration: none;
+  color: var(--dark);
+}
+
+.post-card h3 a:hover {
+  color: var(--accent);
+}
+
+.post-card p {
+  font-size: 0.94rem;
+  margin-bottom: 1rem;
+}
+
+.btn-link {
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  color: var(--accent);
+}
+
+.btn-link:hover {
+  color: var(--accent-dark);
+}
+
+/* page pagination */
+<nav class="custom-pagination" aria-label="Blog pagination">
+  <button type="button" class="page-btn active" data-page="1" aria-current="page">1</button>
+  <button type="button" class="page-btn" data-page="2">2</button>
+  <button type="button" class="page-btn" data-page="3">3</button>
+  <button type="button" class="page-btn" data-page="4">4</button>
+  <button type="button" class="page-btn" data-page="5">5</button>
+</nav>
 
 
 
