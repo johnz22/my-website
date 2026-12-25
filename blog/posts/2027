@@ -1,1 +1,56 @@
-
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Five Records to Keep Ready Before Quarterly BAS Lodgement — EBAD Bookkeeping &amp; Tax</title>
+  <meta name="description" content="Avoid last-minute ATO rushes by organising supplier tax invoices, bank reconciliations, and GST-free expense logs each month.">
+  <link rel="stylesheet" href="../../../style.css">
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+  <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+</head>
+<body>
+  <div id="ato-banner"><span id="ato-banner-text">Loading upcoming Australian ATO &amp; BAS due dates...</span></div>
+  <header>
+    <div class="nav-container">
+      <a href="../../../index.html" class="logo">EBAD<span>.com.au</span></a>
+      <nav aria-label="Main navigation">
+        <a href="../../../index.html#services">Services</a>
+        <a href="../../../index.html#how-it-works">How it works</a>
+        <a href="../../../index.html#pricing">Pricing</a>
+        <a href="../../../index.html#calculator">Tax Estimator</a>
+        <a href="../../index.html" aria-current="page">Blog</a>
+        <a href="#" class="btn-nav" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/elitebusinessad'});return false;">Book a free review</a>
+        <button type="button" id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Dark Mode">🌙 Dark</button>
+      </nav>
+    </div>
+  </header>
+  <section class="blog-hero">
+    <h1>Five records to keep ready before quarterly BAS lodgement</h1>
+    <p>Tax &amp; BAS · 12 Jan 2026 · by Sarah Mitchell</p>
+  </section>
+  <main class="container">
+    <article class="card">
+      <p><a href="../../index.html" class="btn-link">← Back to Blog</a></p>
+      <h2>Overview</h2>
+      <p>Quarterly BAS preparation is much faster when you keep key records tidy month by month instead of scrambling in the final week.</p>
+      <h2>Checklist</h2>
+      <ul>
+        <li>Valid tax invoices for GST credits (especially purchases over $82.50 incl. GST).</li>
+        <li>Reconciled bank and credit card feeds up to the final day of the quarter.</li>
+        <li>Clear separation of GST-free, input-taxed, and capital purchases.</li>
+        <li>PAYG withholding totals matched against payroll summaries.</li>
+        <li>Fuel cards, merchant clearing accounts, and suspense items reviewed.</li>
+      </ul>
+      <p><strong>Need a second set of eyes?</strong> <a href="#" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/elitebusinessad'});return false;">Book a free review</a>.</p>
+    </article>
+  </main>
+  <footer>
+    <p><strong>EBAD Bookkeeping &amp; Tax</strong> | Melbourne, Victoria, Australia</p>
+    <p class="footer-creds">Xero Certified Advisor · Registered Tax Agent · Fully insured</p>
+    <p>&copy; 2026 ebad.com.au. All rights reserved.</p>
+  </footer>
+  <button type="button" id="back-to-top" onclick="window.scrollTo({top:0, behavior:'smooth'})" aria-label="Back to top" title="Back to top">↑</button>
+  <script src="../../../script.js"></script>
+</body>
+</html>
