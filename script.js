@@ -54,6 +54,9 @@ document.addEventListener('keydown', function (e) {
   if (e.key === 'Escape') closeLeadModal();
 });
 
+if (typeof handleLeadSubmit === 'function') {
+  window.sendToWeb3Forms = handleLeadSubmit;
+}
 
 /* ---------- 3. openCalendlyBooking ---------- */
 
@@ -262,6 +265,5 @@ async function handleLeadSubmit(e) {
 
 
 
-window.sendToWeb3Forms = handleLeadSubmit;
 
 
