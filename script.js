@@ -48,6 +48,12 @@ function closeLeadModal() {
   modal.classList.remove('active');
   modal.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
+
+  const statusEl = document.getElementById('formStatus');
+  if (statusEl) {
+    statusEl.textContent = '';
+    statusEl.style.display = 'none';
+  }
 }
 
 document.addEventListener('keydown', function (e) {
