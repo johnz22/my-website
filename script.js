@@ -32,6 +32,14 @@ function toggleTheme() {
 })();
 
 /* ---------- 2. LEAD MODAL (SMS CALLBACK) ---------- */
+
+function resetLeadStatus() {
+  const statusEl = document.getElementById('formStatus');
+  if (!statusEl) return;
+  statusEl.textContent = '';
+  statusEl.style.display = 'none';
+}
+
 function openLeadModal() {
   const modal = document.getElementById('leadModal');
   if (!modal) return;
