@@ -609,8 +609,11 @@ nav a[aria-current="page"] {
 
 #taxResultBox {
   display: none;
-  margin-top: 1.25rem;
-  padding: 1.25rem;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+  margin-top: 1rem;
+  padding: 0.78rem 1rem;
   border-radius: 10px;
   background: var(--bg-light);
   border: 1px solid var(--border);
