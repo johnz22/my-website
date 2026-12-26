@@ -259,3 +259,9 @@ async function handleLeadSubmit(e) {
     if (submitBtn) submitBtn.disabled = false;
   }
 }
+
+
+
+window.sendToWeb3Forms = handleLeadSubmit;
+
+
