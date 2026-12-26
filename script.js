@@ -54,6 +54,21 @@ document.addEventListener('keydown', function (e) {
   if (e.key === 'Escape') closeLeadModal();
 });
 
+
+/* ---------- 3. openCalendlyBooking ---------- */
+
+function openCalendlyBooking(event) {
+  if (event) event.preventDefault();
+  const bookingUrl = 'https://calendly.com/elitebusinessad';
+
+  if (window.Calendly && typeof window.Calendly.initPopupWidget === 'function') {
+    window.Calendly.initPopupWidget({ url: bookingUrl });
+    return;
+  }
+
+  window.open(bookingUrl, '_blank', 'noopener,noreferrer');
+}
+
 /* ---------- 3. ATO DEADLINE BANNER ---------- */
 function updateATOBanner() {
   const today = new Date();
@@ -96,11 +111,11 @@ function updateATOBanner() {
       '<strong>ATO Deadline Alert:</strong> ' +
       next.name +
       ' is due <strong>' + dayStr + '</strong> (' + dateFormatted + '). ' +
-      '<a href="#" onclick="Calendly.initPopupWidget({url: \'https://calendly.com/elitebusinessad\'});return false;">Book your lodgment now</a>';
+      '<a href="https://calendly.com/elitebusinessad" onclick="openCalendlyBooking(event);">Book your lodgment now</a>';
   } else {
     bannerText.innerHTML =
       'Need help with your Australian tax return or BAS? ' +
-      '<a href="#" onclick="Calendly.initPopupWidget({url: \'https://calendly.com/elitebusinessad\'});return false;">Book an appointment today</a>';
+      '<a href="https://calendly.com/elitebusinessad" onclick="openCalendlyBooking(event);">Book an appointment today</a>';
   }
 }
 updateATOBanner();
