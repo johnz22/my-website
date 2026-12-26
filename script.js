@@ -2,6 +2,10 @@
    EBAD Bookkeeping & Tax — script.js
    ============================================================ */
 
+const PROMO_STORAGE_KEY = 'ebad_promo_2027_seen';
+const PROMO_EXPIRES_ON  = new Date('2027-02-01T00:00:00+11:00');
+const PROMO_DELAY_MS    = 5000;
+
 /* ---------- 1. THEME TOGGLE ---------- */
 function toggleTheme() {
   const html = document.documentElement;
@@ -31,8 +35,7 @@ function toggleTheme() {
   });
 })();
 
-/* ---------- 2. LEAD MODAL (SMS CALLBACK) ---------- */
-
+/* ---------- 2. PROMO & LEAD MODALS ---------- */
 function resetLeadStatus() {
   const statusEl = document.getElementById('formStatus');
   if (!statusEl) return;
@@ -40,9 +43,42 @@ function resetLeadStatus() {
   statusEl.style.display = 'none';
 }
 
+function openPromoModal() {
+  const promo = document.getElementById('promoModal');
+  const lead  = document.getElementById('leadModal');
+  if (!promo) return;
+  if (new Date() >= PROMO_EXPIRES_ON) return;
+  if (lead && lead.classList.contains('active')) return;
+  if (sessionStorage.getItem(PROMO_STORAGE_KEY)) return;
+
+  promo.classList.add('active');
+  promo.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+
+function closePromoModal() {
+  const promo = document.getElementById('promoModal');
+  if (!promo) return;
+  sessionStorage.setItem(PROMO_STORAGE_KEY, '1');
+  promo.classList.remove('active');
+  promo.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+function claimPromoOffer() {
+  const promo = document.getElementById('promoModal');
+  if (promo) {
+    sessionStorage.setItem(PROMO_STORAGE_KEY, '1');
+    promo.classList.remove('active');
+    promo.setAttribute('aria-hidden', 'true');
+  }
+  openLeadModal();
+}
+
 function openLeadModal() {
   const modal = document.getElementById('leadModal');
   if (!modal) return;
+  resetLeadStatus();
   modal.classList.add('active');
   modal.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
@@ -56,24 +92,21 @@ function closeLeadModal() {
   modal.classList.remove('active');
   modal.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
-
-  const statusEl = document.getElementById('formStatus');
-  if (statusEl) {
-    statusEl.textContent = '';
-    statusEl.style.display = 'none';
-  }
+  resetLeadStatus();
 }
 
 document.addEventListener('keydown', function (e) {
-  if (e.key === 'Escape') closeLeadModal();
+  if (e.key === 'Escape') {
+    closeLeadModal();
+    closePromoModal();
+  }
 });
 
-if (typeof handleLeadSubmit === 'function') {
-  window.sendToWeb3Forms = handleLeadSubmit;
-}
+window.addEventListener('DOMContentLoaded', function () {
+  setTimeout(openPromoModal, PROMO_DELAY_MS);
+});
 
-/* ---------- 3. openCalendlyBooking ---------- */
-
+/* ---------- 3. CALENDLY & ATO DEADLINE BANNER ---------- */
 function openCalendlyBooking(event) {
   if (event) event.preventDefault();
   const bookingUrl = 'https://calendly.com/elitebusinessad';
@@ -86,7 +119,6 @@ function openCalendlyBooking(event) {
   window.open(bookingUrl, '_blank', 'noopener,noreferrer');
 }
 
-/* ---------- 3. ATO DEADLINE BANNER ---------- */
 function updateATOBanner() {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -123,7 +155,6 @@ function updateATOBanner() {
       day: 'numeric', month: 'short', year: 'numeric'
     });
 
-    // Calendly link is back in the ATO Banner
     bannerText.innerHTML =
       '<strong>ATO Deadline Alert:</strong> ' +
       next.name +
@@ -277,7 +308,4 @@ async function handleLeadSubmit(e) {
   }
 }
 
-
-
-
-
+window.sendToWeb3Forms = handleLeadSubmit;
