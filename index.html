@@ -5,17 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EBAD Bookkeeping &amp; Tax | Xero-Certified Bookkeepers for Australians</title>
   <meta name="description" content="Fixed-fee bookkeeping, BAS lodgment and payroll for Australian sole traders and small businesses. Xero-certified. Registered tax agents. Free 30-minute review.">
-  
+
   <link rel="stylesheet" href="style.css">
 
   <link rel="preconnect" href="https://assets.calendly.com" crossorigin>
   <link rel="dns-prefetch" href="https://calendly.com">
-  
-  <!-- Calendly Assets -->
 
+  <!-- Calendly Assets -->
   <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
   <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
-  
 </head>
 
 <body>
@@ -161,7 +159,6 @@
           <strong>How it works:</strong> We review your file for free, then give you one clear monthly price. You'll never get a surprise invoice.
         </p>
       </div>
-      <!-- Changed back to openLeadModal -->
       <a href="#" class="btn btn-primary" onclick="openLeadModal();return false;">Get a custom quote</a>
     </div>
   </section>
@@ -208,7 +205,7 @@
             <tr><td>Less PAYG Withheld:</td><td id="resWithheld"></td></tr>
           </table>
           <a href="#" class="btn-result" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/elitebusinessad'});return false;">Book your lodgment now →</a>
-          </div>
+        </div>
 
         <p class="disclaimer">
           Disclaimer: Estimate only for Australian tax residents. Includes Low Income Tax Offset (LITO) and 2% Medicare levy; excludes HELP/HECS repayments and Medicare Levy Surcharge.
@@ -223,6 +220,19 @@
     <p class="footer-creds">Xero Certified Advisor · Registered Tax Agent · Fully insured</p>
     <p>&copy; 2026 ebad.com.au. All rights reserved.</p>
   </footer>
+
+  <!-- NEW YEAR OFFER POP-UP -->
+  <div id="promoModal" class="modal-overlay" onclick="if(event.target===this)closePromoModal()" aria-hidden="true">
+    <div class="modal-box promo-modal-box" role="dialog" aria-modal="true" aria-labelledby="promoModalTitle">
+      <button class="modal-close" onclick="closePromoModal()" aria-label="Close">✕</button>
+      <h3 id="promoModalTitle" class="sr-only">New Year Client Offer</h3>
+      <img src="new-year-offer.jpeg" alt="Happy New Year New Client Offer: first month of bookkeeping services free, terms and conditions apply" class="promo-modal-img">
+      <div class="promo-modal-actions">
+        <button type="button" class="btn btn-primary" style="width:100%;" onclick="claimPromoOffer()">Get my free books review</button>
+        <button type="button" class="promo-dismiss" onclick="closePromoModal()">No thanks, continue to site</button>
+      </div>
+    </div>
+  </div>
 
   <!-- LEAD FORM MODAL -->
   <div id="leadModal" class="modal-overlay" onclick="if(event.target===this)closeLeadModal()" aria-hidden="true">
