@@ -181,51 +181,81 @@ function calculateAustralianTax() {
   document.getElementById('taxResultBox').style.display = 'block';
 }
 
-/* ---------- 5. LEAD FORM SUBMISSION ---------- */
+/* ---------- 5. LEAD FORM SUBMISSION (WEB3FORMS) ---------- */
 async function handleLeadSubmit(e) {
   e.preventDefault();
+
+  const form = e.target;
+  const statusEl = document.getElementById('formStatus');
+  const submitBtn = form.querySelector('button[type="submit"]');
 
   const name    = document.getElementById('leadName').value.trim();
   const phone   = document.getElementById('leadPhone').value.trim();
   const service = document.getElementById('leadService').value;
   const time    = document.getElementById('leadTime').value;
 
-  const WEBHOOK_URL = '';
+  const accessKeyInput = form.querySelector('input[name="access_key"]');
+  const botcheckInput  = form.querySelector('input[name="botcheck"]');
 
-  if (WEBHOOK_URL) {
-    try {
-      await fetch(WEBHOOK_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: name,
-          phone: phone,
-          service: service,
-          time: time,
-          source: 'ebad.com.au'
-        })
-      });
-    } catch (err) {
-      console.error('Webhook error:', err);
+  if (botcheckInput && botcheckInput.checked) {
+    return;
+  }
+
+  const accessKey = accessKeyInput ? accessKeyInput.value.trim() : '';
+  if (!accessKey) {
+    if (statusEl) {
+      statusEl.style.display = 'block';
+      statusEl.textContent = 'Form configuration error: missing access key.';
     }
+    return;
   }
 
-  const status = document.getElementById('formStatus');
-  status.style.display = 'block';
-  status.textContent =
-    'Thanks, ' + name + '! We’ve logged your request for ' + service +
-    ' and will text ' + phone + ' within one business day to confirm your free review.';
+  if (submitBtn) submitBtn.disabled = true;
+  if (statusEl) {
+    statusEl.style.display = 'block';
+    statusEl.textContent = 'Sending your request...';
+  }
 
-  document.getElementById('leadForm').reset();
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json'
+      },
+      body: JSON.stringify({
+        access_key: accessKey,
+        subject: 'New Books Review Request - EBAD (ebad.com.au)',
+        from_name: 'EBAD Website Lead Modal',
+        name: name,
+        phone: phone,
+        service: service,
+        preferred_time: time,
+        source: 'ebad.com.au'
+      })
+    });
+
+    const json = await res.json();
+
+    if (res.ok && json.success) {
+      form.reset();
+      if (statusEl) {
+        statusEl.style.display = 'block';
+        statusEl.textContent =
+          'Thanks, ' + name + '! We’ve received your request for ' + service +
+          ' and will text ' + phone + ' within one business day to confirm your free review.';
+      }
+    } else {
+      throw new Error(json.message || 'Submission failed');
+    }
+  } catch (err) {
+    console.error('Web3Forms error:', err);
+    if (statusEl) {
+      statusEl.style.display = 'block';
+      statusEl.textContent =
+        'Could not send right now. Please try again or book via Calendly.';
+    }
+  } finally {
+    if (submitBtn) submitBtn.disabled = false;
+  }
 }
-
-/* ---------- 6. BACK TO TOP BUTTON ---------- */
-window.addEventListener('scroll', function () {
-  const btn = document.getElementById('back-to-top');
-  if (!btn) return;
-  if (window.scrollY > 400) {
-    btn.classList.add('visible');
-  } else {
-    btn.classList.remove('visible');
-  }
-});
